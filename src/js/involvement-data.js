@@ -22,6 +22,7 @@ export const leadership = [
 ];
 
 export const awards = [
+  { name: 'Track Winner, Cal Hacks', note: '', year: '2026' },
   { name: '2nd Place, BadgerAI Hackathon', note: 'VitalLens', year: '2025' },
   { name: 'Grace Hopper Celebration Scholarship', note: '', year: '2026' },
   { name: 'NCPA Academic All-State', note: '', year: '' },
