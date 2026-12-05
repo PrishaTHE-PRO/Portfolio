@@ -308,3 +308,164 @@ $card-muted: rgba(32, 29, 27, 0.62);
     }
   }
 }
+
+// ---- featured articles ----------------------------------------------------
+// Link previews in one sideways row, like a LinkedIn "Featured" section:
+// three across on a wide screen, swipeable with a peek of the next on a
+// narrow one. Arrow buttons appear only when the row overflows.
+
+.about-articles {
+  --article-gap: clamp(16px, 2vw, 24px);
+
+  .about__heading {
+    font-size: clamp(41px, 7vw, 90px);
+  }
+}
+
+.about-articles__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.about-articles .about-articles__lead {
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0 0 36px;
+  max-width: 52ch;
+  color: rgba(0, 0, 0, 0.72);
+}
+
+.about-articles__nav {
+  display: none;
+  gap: 8px;
+  margin-bottom: 36px;
+
+  .is-scrollable & {
+    display: flex;
+  }
+}
+
+.about-articles__btn {
+  width: 40px;
+  height: 40px;
+  font-family: $font-mono;
+  font-size: 16px;
+  color: inherit;
+  background: $card-bg;
+  border: 1px solid $card-border;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+
+  &:hover:not(:disabled),
+  &:focus-visible {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: rgba(32, 29, 27, 0.28);
+  }
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+}
+
+.article-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 2 * var(--article-gap)) / 3);
+  gap: var(--article-gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  // Room for the hover lift and shadow, which overflow would otherwise clip.
+  margin: -8px -8px -24px;
+  padding: 8px 8px 24px;
+  scroll-padding: 0 8px;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media (max-width: 900px) {
+    grid-auto-columns: calc((100% - var(--article-gap)) / 2);
+  }
+
+  @media (max-width: 620px) {
+    grid-auto-columns: 82%;
+  }
+}
+
+.article-card {
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  scroll-snap-align: start;
+  color: inherit;
+  text-decoration: none;
+
+  .card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px 22px 22px;
+  }
+
+  &:hover .article-card__image,
+  &:focus-visible .article-card__image {
+    transform: scale(1.05);
+  }
+
+  &:hover .article-card__cta span,
+  &:focus-visible .article-card__cta span {
+    transform: translateX(4px);
+  }
+}
+
+.article-card__media {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1.91 / 1;   // the shape link previews are cut to
+  background: rgba(0, 0, 0, 0.04);
+  border-bottom: 1px solid $card-border;
+}
+
+.article-card__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.article-card__title {
+  font-size: 18px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+.article-card__summary {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+.article-card__cta {
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  span {
+    display: inline-block;
+    transition: transform 0.25s ease;
+  }
+}
