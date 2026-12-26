@@ -245,12 +245,6 @@ $card-muted: rgba(32, 29, 27, 0.62);
   }
 }
 
-// No heading above the list, so the first row needs no rule over it.
-.course-list li:first-child {
-  padding-top: 0;
-  border-top: none;
-}
-
 .course-list li:last-child {
   padding-bottom: 0;
 }
